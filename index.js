@@ -93,8 +93,10 @@ class Vehicle {
   }
 
   brake(value) {
-    if (value <= this.speed) {
+    if (value <= this.speed && value > 0) {
       this.speed -= value;
+    } else if (value < 0) {
+      console.log("Value should be positive");
     } else {
       console.log("Speed can't be less than 0");
       this.speed = 0;
@@ -118,7 +120,11 @@ class Vehicle {
   }
 
   set productionYear(value) {
-    if (Number.isInteger(value) && value <= new Date().getFullYear()) {
+    if (
+      Number.isInteger(value) &&
+      value <= new Date().getFullYear() &&
+      value > 0
+    ) {
       this.year = value;
     } else {
       console.warn("The production year is not correct!");
@@ -135,6 +141,8 @@ const mazda = new Vehicle({
 
 console.log(mazda.showInfo());
 mazda.brake(25);
+console.log(mazda.speed);
+mazda.brake(-25);
 console.log(mazda.speed);
 mazda.accelerate(25);
 console.log(mazda.speed);
@@ -228,6 +236,9 @@ console.log(man.year);
 man.productionYear = 2026;
 console.log(man.year);
 
+man.productionYear = -100;
+console.log(man.year);
+
 // 5
 
 class Car extends Vehicle {
@@ -315,6 +326,9 @@ class ElectricCar extends Car {
     if (charge > 100) {
       console.log("Charge can't be > 100");
       charge = 100;
+    } else if (charge < 0) {
+      console.log("Charge can't be < 0");
+      charge = 0;
     }
     this.batteryLevel = charge;
   }
@@ -353,11 +367,15 @@ console.log(ioniq.showInfo());
 console.log(tesla.batteryLevel);
 tesla.chargeBattery(20);
 console.log(tesla.batteryLevel);
+tesla.chargeBattery(-100);
+console.log(tesla.batteryLevel);
 tesla.honk();
 console.log(tesla.vehicleAge);
 
 console.log(ioniq.batteryLevel);
 ioniq.chargeBattery(100);
+console.log(ioniq.batteryLevel);
+ioniq.chargeBattery(-20);
 console.log(ioniq.batteryLevel);
 ioniq.honk();
 console.log(ioniq.year);
