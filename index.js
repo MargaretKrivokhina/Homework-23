@@ -322,13 +322,14 @@ class ElectricCar extends Car {
   }
 
   chargeBattery(value) {
+    if (value < 0 || !Number.isFinite(value)) {
+      console.log("Value should be non-negative number!");
+      return;
+    }
     let charge = this.batteryLevel + value;
     if (charge > 100) {
       console.log("Charge can't be > 100");
       charge = 100;
-    } else if (charge < 0) {
-      console.log("Charge can't be < 0");
-      charge = 0;
     }
     this.batteryLevel = charge;
   }
@@ -368,6 +369,8 @@ console.log(tesla.batteryLevel);
 tesla.chargeBattery(20);
 console.log(tesla.batteryLevel);
 tesla.chargeBattery(-100);
+console.log(tesla.batteryLevel);
+tesla.chargeBattery("100");
 console.log(tesla.batteryLevel);
 tesla.honk();
 console.log(tesla.vehicleAge);
